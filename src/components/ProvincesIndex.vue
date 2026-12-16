@@ -32,8 +32,7 @@
             :src="province.image"
             alt=""
             loading="lazy"
-            class="block h-full w-full transition-transform duration-500 group-hover:scale-105"
-            :class="province.isMap ? 'object-contain p-3 mix-blend-multiply' : 'object-cover'"
+            class="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
             @error="failedImages.add(province.id)"
           />
           <span
@@ -59,6 +58,12 @@
         </span>
       </RouterLink>
     </div>
+
+    <p v-if="credits.length" class="mt-6 text-xs leading-relaxed text-ink-muted">
+      Fotos: <template v-for="(credit, index) in credits" :key="credit.match"
+        >{{ credit.place }}, {{ credit.author }} ({{ credit.license }}){{ index < credits.length - 1 ? ' · ' : '' }}</template
+      >. Vía Wikimedia Commons.
+    </p>
   </div>
 </template>
 
@@ -67,12 +72,13 @@ import { computed, reactive } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useBlogStore } from '../stores/blog'
 import type { Province } from '../types/blog'
-import annobonImage from '../assets/Annobón.png'
-import biokoImage from '../assets/Bioko.png'
-import centroSurImage from '../assets/centro-sur-location-map.jpg'
-import kieNtemImage from '../assets/Kié-Ntem_in_Equatorial_Guinea_2020.svg'
-import weleNzasImage from '../assets/Wele-Nzas_in_Equatorial_Guinea_2020.svg.png'
-import litoralImage from '../assets/Litoral_in_Equatorial_Guinea_2020.svg.png'
+import annobonPhoto from '../assets/provincias/annobon.webp'
+import biokoNortePhoto from '../assets/provincias/bioko-norte.webp'
+import biokoSurPhoto from '../assets/provincias/bioko-sur.webp'
+import centroSurPhoto from '../assets/provincias/centro-sur.webp'
+import kieNtemPhoto from '../assets/provincias/kie-ntem.webp'
+import litoralPhoto from '../assets/provincias/litoral.webp'
+import weleNzasPhoto from '../assets/provincias/wele-nzas.webp'
 
 const props = defineProps<{
   provinces: Province[]
@@ -83,14 +89,16 @@ const blogStore = useBlogStore()
 // Fotos que no cargan: se muestra la inicial en su lugar
 const failedImages = reactive(new Set<Province['id']>())
 
-// Mapas de localización para las provincias que no tienen foto propia
-const LOCATOR_MAPS: [string, string][] = [
-  ['annobon', annobonImage],
-  ['bioko', biokoImage],
-  ['centro-sur', centroSurImage],
-  ['kie-ntem', kieNtemImage],
-  ['wele-nzas', weleNzasImage],
-  ['litoral', litoralImage]
+// Fotos reales (Wikimedia Commons) para las provincias que no tienen foto propia en Firestore.
+// Las licencias CC BY / CC BY-SA obligan a citar autor y licencia: se muestran bajo la rejilla.
+const PHOTOS: { match: string; image: string; place: string; author: string; license: string }[] = [
+  { match: 'annobon', image: annobonPhoto, place: 'Annobón', author: 'Bioko Islander', license: 'CC BY-SA 3.0' },
+  { match: 'bioko-norte', image: biokoNortePhoto, place: 'Catedral de Santa Isabel, Malabo', author: 'B. Traeger', license: 'CC BY-SA 3.0' },
+  { match: 'bioko-sur', image: biokoSurPhoto, place: 'Luba', author: 'Denis Barthel', license: 'CC BY-SA 3.0' },
+  { match: 'centro-sur', image: centroSurPhoto, place: 'Parque Nacional de Monte Alén', author: 'Mehlauge', license: 'CC BY-SA 4.0' },
+  { match: 'kie-ntem', image: kieNtemPhoto, place: 'Mercado de Ebebiyín', author: 'Miguel Obono Ekieme', license: 'CC BY 2.0' },
+  { match: 'litoral', image: litoralPhoto, place: 'Bata', author: 'Ben Sutherland', license: 'CC BY 2.0' },
+  { match: 'wele-nzas', image: weleNzasPhoto, place: 'Basílica de la Inmaculada Concepción, Mongomo', author: 'Kachelus', license: 'CC BY-SA 4.0' }
 ]
 
 const normalize = (value: string) =>
@@ -105,16 +113,18 @@ const firstSentence = (text: string) => text.match(/^.*?[.!?](\s|$)/)?.[0].trim(
 const entries = computed(() =>
   props.provinces.map((province) => {
     const key = normalize(`${province.slug} ${province.name}`)
-    const map = LOCATOR_MAPS.find(([match]) => key.includes(match))?.[1]
+    const photo = PHOTOS.find(({ match }) => key.includes(match))
     const info = blogStore.getProvinceInfoBySlug(province.slug)
     return {
       ...province,
       region: key.includes('annobon') || key.includes('bioko') ? 'Región insular' : 'Región continental',
-      image: province.imageUrl || map,
-      isMap: !province.imageUrl && Boolean(map),
+      image: province.imageUrl || photo?.image,
+      credit: province.imageUrl ? undefined : photo,
       capital: info?.capital,
       summary: info ? firstSentence(info.description) : ''
     }
   })
 )
+
+const credits = computed(() => entries.value.flatMap((entry) => (entry.credit ? [entry.credit] : [])))
 </script>
