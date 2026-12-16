@@ -116,7 +116,7 @@ export const useBlogStore = defineStore('blog', () => {
     { id: 5, name: 'Kié-Ntem', slug: 'kie-ntem', icon: '🌿' },
     { id: 6, name: 'Litoral', slug: 'litoral', icon: '🏖️' },
     { id: 7, name: 'Wele-Nzas', slug: 'wele-nzas', icon: '🌲' },
-    { id: 8, name: 'Djihibilo', slug: 'djihibilo', icon: '🌄' }
+    { id: 8, name: 'Djibloho', slug: 'djibloho', icon: '🌄' }
   ])
 
   // Información detallada de provincias
@@ -934,24 +934,24 @@ export const useBlogStore = defineStore('blog', () => {
     },
     {
       id: 9,
-      title: 'Djibiloho: La nueva capital en construcción',
-      slug: 'djibiloho',
-      excerpt: 'Conoce Djibiloho, la futura capital administrativa de Guinea Ecuatorial, un ambicioso proyecto urbanístico que está transformando el país.',
-      content: `<h1>Djibiloho: La nueva capital en construcción</h1>
+      title: 'Djibloho: La nueva capital en construcción',
+      slug: 'djibloho',
+      excerpt: 'Conoce Djibloho, la futura capital administrativa de Guinea Ecuatorial, un ambicioso proyecto urbanístico que está transformando el país.',
+      content: `<h1>Djibloho: La nueva capital en construcción</h1>
         <h2>Un proyecto visionario</h2>
-        <p>Djibiloho representa uno de los proyectos urbanísticos más ambiciosos de África: la construcción de una nueva capital administrativa para Guinea Ecuatorial. Este proyecto refleja la visión del país hacia el futuro y su apuesta por la modernización y el desarrollo.</p>
+        <p>Djibloho representa uno de los proyectos urbanísticos más ambiciosos de África: la construcción de una nueva capital administrativa para Guinea Ecuatorial. Este proyecto refleja la visión del país hacia el futuro y su apuesta por la modernización y el desarrollo.</p>
         <h2>Ubicación estratégica</h2>
         <p>La nueva ciudad está siendo construida en una ubicación estratégica en el territorio continental, diseñada para ser más accesible desde diferentes puntos del país y para centralizar las funciones administrativas del gobierno.</p>
         <h2>Arquitectura moderna</h2>
-        <p>Djibiloho está siendo diseñada con arquitectura moderna y sostenible, incorporando los últimos avances en planificación urbana. La ciudad contempla espacios verdes, infraestructura moderna y edificios gubernamentales de gran envergadura.</p>
+        <p>Djibloho está siendo diseñada con arquitectura moderna y sostenible, incorporando los últimos avances en planificación urbana. La ciudad contempla espacios verdes, infraestructura moderna y edificios gubernamentales de gran envergadura.</p>
         <h2>Estado actual</h2>
-        <p>El proyecto está en constante desarrollo, con nuevas construcciones y mejoras continuas. Aunque aún está en proceso de construcción, Djibiloho ya alberga algunas instituciones gubernamentales y está comenzando a tomar forma como la futura capital administrativa.</p>
+        <p>El proyecto está en constante desarrollo, con nuevas construcciones y mejoras continuas. Aunque aún está en proceso de construcción, Djibloho ya alberga algunas instituciones gubernamentales y está comenzando a tomar forma como la futura capital administrativa.</p>
         <h2>Impacto y perspectivas</h2>
-        <p>La construcción de Djibiloho tiene un impacto significativo en el desarrollo del país, generando empleo, atrayendo inversión y posicionando a Guinea Ecuatorial como un país con visión de futuro. Es un proyecto que marcará el futuro del país.</p>
+        <p>La construcción de Djibloho tiene un impacto significativo en el desarrollo del país, generando empleo, atrayendo inversión y posicionando a Guinea Ecuatorial como un país con visión de futuro. Es un proyecto que marcará el futuro del país.</p>
         <h2>Visita y observación</h2>
-        <p>Visitar Djibiloho es una experiencia única: observar una ciudad en construcción, ver cómo se materializa una visión ambiciosa, y ser testigo de la transformación de un país en tiempo real.</p>`,
+        <p>Visitar Djibloho es una experiencia única: observar una ciudad en construcción, ver cómo se materializa una visión ambiciosa, y ser testigo de la transformación de un país en tiempo real.</p>`,
       imageUrl: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&auto=format&fit=crop&q=80',
-      location: 'Djibiloho, Guinea Ecuatorial',
+      location: 'Djibloho, Guinea Ecuatorial',
       category: 'cultura'
     }
   ])
@@ -1008,8 +1008,9 @@ export const useBlogStore = defineStore('blog', () => {
     if (firestoreProvinces.length > 0) {
       provinces.value = firestoreProvinces.map(p => ({
         id: p.id as unknown as number,
-        name: p.name,
-        slug: p.slug,
+        // En Firestore la provincia se guardó como "Djihibilo"; el nombre correcto es Djibloho
+        name: p.slug === 'djihibilo' ? 'Djibloho' : p.name,
+        slug: p.slug === 'djihibilo' ? 'djibloho' : p.slug,
         icon: p.icon,
         imageUrl: p.imageUrl
       }))

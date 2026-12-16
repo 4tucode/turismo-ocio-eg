@@ -88,6 +88,9 @@ const router = createRouter({
       name: 'noticias-article',
       component: PostView
     },
+    // Nombre antiguo mal escrito de la provincia de Djibloho
+    { path: '/provincia/djihibilo', redirect: '/provincia/djibloho' },
+    { path: '/cultura/djibiloho', redirect: '/cultura/djibloho' },
     {
       path: '/provincia/:slug',
       name: 'province',

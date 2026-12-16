@@ -887,7 +887,7 @@ const DEFAULT_PROVINCES = [
   { name: 'Kié-Ntem', icon: '🌿', imageUrl: '', order: 4 },
   { name: 'Litoral', icon: '🏖️', imageUrl: '', order: 5 },
   { name: 'Wele-Nzas', icon: '🌲', imageUrl: '', order: 6 },
-  { name: 'Djihibilo', icon: '🌄', imageUrl: '', order: 7 }
+  { name: 'Djibloho', icon: '🌄', imageUrl: '', order: 7 }
 ]
 
 const seedProvinces = async () => {
