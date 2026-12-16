@@ -76,3 +76,8 @@ ${entries
     }
   })
 }
+
+export async function HEAD() {
+  const res = await GET()
+  return new Response(null, { status: res.status, headers: res.headers })
+}
