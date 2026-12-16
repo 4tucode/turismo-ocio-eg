@@ -96,7 +96,7 @@ import { RouterLink } from 'vue-router'
 import type { Article } from '../services/articleService'
 import { subscribeArticlesByCategory } from '../services/articleService'
 import { categoryLabel, categoryPath, formatLongDate, readingMinutes } from '../utils/editorial'
-import { SITE_URL, applyArticleSeo, articlePath, resetSeo } from '../utils/seo'
+import { SITE_URL, applyArticleSeo, articlePath } from '../utils/seo'
 import StoryCard from './StoryCard.vue'
 import ShareButtons from './ShareButtons.vue'
 
@@ -132,7 +132,6 @@ watch(
 
 onUnmounted(() => {
   unsubscribe?.()
-  resetSeo()
 })
 </script>
 

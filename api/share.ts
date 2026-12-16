@@ -78,6 +78,40 @@ async function loadIndexHtml(origin: string): Promise<string> {
 const setTag = (html: string, pattern: RegExp, tag: string) =>
   pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`)
 
+const BRAND = 'Turismo y Ocio Guinea Ecuatorial'
+
+// El JSON-LD guardado en Firestore si es válido; si no, uno básico (igual que fallbackJsonLd de src/utils/seo.ts).
+// "<" se escapa para que el texto no pueda cerrar la etiqueta <script>
+function articleJsonLd(fields: Fields, pageUrl: string, description: string) {
+  const stored = str(fields, 'jsonLd')
+  let json = ''
+  if (stored) {
+    try {
+      json = JSON.stringify(JSON.parse(stored))
+    } catch {
+      json = ''
+    }
+  }
+  if (!json) {
+    const category = str(fields, 'category')
+    const date = (fields.date as { timestampValue?: string } | undefined)?.timestampValue
+    json = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': category === 'noticias' ? 'NewsArticle' : 'BlogPosting',
+      headline: str(fields, 'title'),
+      description,
+      image: str(fields, 'imageUrl') || undefined,
+      datePublished: date || undefined,
+      inLanguage: 'es',
+      contentLocation: { '@type': 'Country', name: 'Guinea Ecuatorial' },
+      author: { '@type': 'Organization', name: BRAND, url: `${SITE_URL}/` },
+      publisher: { '@type': 'Organization', name: BRAND, url: `${SITE_URL}/`, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+      mainEntityOfPage: pageUrl
+    })
+  }
+  return json.replace(/</g, '\\u003c')
+}
+
 const metaPattern = (attr: string, key: string) => new RegExp(`<meta\\s+${attr}="${key}"[^>]*>`, 'i')
 
 export async function GET(request: Request) {
@@ -107,10 +141,12 @@ export async function GET(request: Request) {
     html = setTag(html, metaPattern('property', 'og:description'), `<meta property="og:description" content="${d}" />`)
     html = setTag(html, metaPattern('property', 'og:type'), `<meta property="og:type" content="article" />`)
     html = setTag(html, metaPattern('property', 'og:url'), `<meta property="og:url" content="${escapeAttr(pageUrl)}" />`)
-    html = setTag(html, metaPattern('property', 'og:site_name'), `<meta property="og:site_name" content="${SITE_NAME}" />`)
+    html = setTag(html, metaPattern('property', 'og:site_name'), `<meta property="og:site_name" content="${BRAND}" />`)
     html = setTag(html, metaPattern('name', 'twitter:title'), `<meta name="twitter:title" content="${t}" />`)
     html = setTag(html, metaPattern('name', 'twitter:description'), `<meta name="twitter:description" content="${d}" />`)
     html = setTag(html, /<link\s+rel="canonical"[^>]*>/i, `<link rel="canonical" href="${escapeAttr(pageUrl)}" />`)
+    // Datos estructurados del artículo ya en el HTML, sin esperar a que Google ejecute el JavaScript
+    html = html.replace('</head>', `    <script type="application/ld+json" id="article-jsonld">${articleJsonLd(fields, pageUrl, description)}</script>\n  </head>`)
     if (image) {
       const i = escapeAttr(image)
       html = setTag(html, metaPattern('property', 'og:image'), `<meta property="og:image" content="${i}" />`)

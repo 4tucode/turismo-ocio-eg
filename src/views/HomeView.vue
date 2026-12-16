@@ -11,6 +11,8 @@
         <AdBanner :banner="blogStore.banners[0]" />
       </div> -->
 
+      <h1 class="sr-only">Turismo y ocio en Guinea Ecuatorial: qué ver, qué hacer y dónde comer</h1>
+
       <!-- Portada Full Width Horizontal -->
       <HeroSlider :slides="portadaSlides" />
 

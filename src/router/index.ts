@@ -1,4 +1,6 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { applyRouteSeo } from '../utils/seo'
 import HomeView from '../views/HomeView.vue'
 import PostView from '../views/PostView.vue'
 import AboutView from '../views/AboutView.vue'
@@ -107,6 +109,11 @@ const router = createRouter({
       component: EventCategoryView
     }
   ]
+})
+
+// Título, descripción y canónica de cada página; tras el cambio de vista, para que no lo pise la anterior
+router.afterEach((to) => {
+  nextTick(() => applyRouteSeo(to))
 })
 
 export default router

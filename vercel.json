@@ -3,6 +3,7 @@
     "api/share.ts": { "includeFiles": "dist/index.html" }
   },
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/:category(cultura|gastronomia|naturaleza|ocio|noticias)/:slug", "destination": "/api/share?category=:category&slug=:slug" },
     { "source": "/post/:slug", "destination": "/api/share?slug=:slug" },
     { "source": "/(.*)", "destination": "/index.html" }

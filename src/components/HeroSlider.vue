@@ -17,7 +17,7 @@
           :style="{ backgroundImage: `url(${currentSlideData.imageUrl})` }"
         >
           <div class="slide-content">
-            <h1>{{ currentSlideData.title }}</h1>
+            <h2>{{ currentSlideData.title }}</h2>
             <p>{{ currentSlideData.subtitle }}</p>
             <RouterLink :to="currentSlideData.link" class="slide-cta">
               Explorar destinos
@@ -150,7 +150,7 @@ onUnmounted(() => {
   max-width: 800px;
 }
 
-.slide-content h1 {
+.slide-content h2 {
   font-size: 3rem;
   margin-bottom: 1rem;
   text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
@@ -290,7 +290,7 @@ onUnmounted(() => {
     height: 400px;
   }
 
-  .slide-content h1 {
+  .slide-content h2 {
     font-size: 2rem;
   }
 
